@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel Administrativo - XVidros</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar"></div>
+
+    <main class="container my-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-2">
+            <div>
+                <h2 class="fw-bold mb-0" style="color: #142b4a;">
+                    <i class="bi bi-speedometer2 me-2"></i>Painel do Administrador
+                </h2>
+                <p class="text-muted mb-0">Relatório em tempo real dos dados armazenados no localStorage</p>
+            </div>
+            <div class="d-flex gap-2">
+                <span class="badge bg-primary fs-6 py-2 px-3" id="resumoTotalPedidos">0 Pedidos</span>
+                <span class="badge bg-dark fs-6 py-2 px-3" id="resumoTotalClientes">0 Clientes</span>
+            </div>
+        </div>
+
+        <!-- Abas do Painel -->
+        <ul class="nav nav-pills mb-4" id="adminTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold" data-bs-toggle="pill" data-bs-target="#aba-pedidos" type="button">
+                    <i class="bi bi-box-seam me-1"></i>Pedidos Recebidos
+                </button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold" data-bs-toggle="pill" data-bs-target="#aba-clientes" type="button">
+                    <i class="bi bi-people me-1"></i>Clientes Cadastrados
+                </button>
+            </li>
+        </ul>
+
+        <div class="tab-content">
+
+            <!-- RELATÓRIO DE PEDIDOS -->
+            <div class="tab-pane fade show active" id="aba-pedidos" role="tabpanel">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 fw-bold">Relatório de Pedidos</h5>
+                        <button class="btn btn-sm btn-outline-danger" onclick="limparTodosPedidos()">
+                            <i class="bi bi-trash me-1"></i>Limpar Todos
+                        </button>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>Pedido / Data</th>
+                                        <th>Cliente</th>
+                                        <th>Itens Comprados</th>
+                                        <th>Pagamento</th>
+                                        <th>Total</th>
+                                        <th>Status</th>
+                                        <th class="text-end">Ações</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tabelaPedidosAdmin">
+                                    <!-- Preenchido via DOM -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RELATÓRIO DE CLIENTES CADASTRADOS -->
+            <div class="tab-pane fade" id="aba-clientes" role="tabpanel">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0 fw-bold">Relatório de Usuários Cadastrados</h5>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-0">
+                                <thead class="table-light">
+    <tr>
+        <th>Nome / Nascimento</th>
+        <th>CPF</th>
+        <th>Telefone / E-mail</th>
+        <th>Endereço</th>
+        <th>Cadastro</th>
+        <th class="text-end">Ação</th>
+    </tr>
+</thead>
+                                <tbody id="tabelaClientesAdmin">
+                                    <!-- Preenchido via DOM -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../js/navbar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function formatarMoeda(valor) {
+            return Number(valor).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        // 1. Renderiza Relatório de Pedidos do localStorage
+        function carregarPedidosAdmin() {
+            const pedidos = JSON.parse(localStorage.getItem("xvidros_pedidos")) || [];
+            const tbody = document.getElementById("tabelaPedidosAdmin");
+            document.getElementById("resumoTotalPedidos").textContent = `${pedidos.length} Pedido(s)`;
+
+            tbody.innerHTML = "";
+
+            if (pedidos.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="text-center text-muted py-4">
+                            Nenhum pedido registrado no localStorage ainda.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            pedidos.forEach((pedido, index) => {
+                const resumoItens = pedido.itens.map(i => `${i.quantidade}x ${i.nome}`).join("<br>");
+                const badgeCor = pedido.status === "Pago" || pedido.status === "Entregue" ? "bg-success" : "bg-warning text-dark";
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>
+                        <strong>${pedido.numero}</strong><br>
+                        <small class="text-muted">${pedido.data}</small>
+                    </td>
+                    <td>
+                        <div class="fw-semibold">${pedido.cliente}</div>
+                        <small class="text-muted">${pedido.email}</small><br>
+                        <small class="text-muted">${pedido.endereco}</small>
+                    </td>
+                    <td><small>${resumoItens}</small></td>
+                    <td><span class="badge bg-info text-dark">${pedido.formaPagamento}</span></td>
+                    <td class="fw-bold text-success">${formatarMoeda(pedido.total)}</td>
+                    <td><span class="badge ${badgeCor}">${pedido.status}</span></td>
+                    <td class="text-end">
+                        <div class="btn-group btn-group-sm">
+                            <button class="btn btn-outline-success" onclick="aprovarPedido(${index})" title="Marcar como Pago/Entregue">
+                                <i class="bi bi-check-lg"></i>
+                            </button>
+                            <button class="btn btn-outline-danger" onclick="excluirPedido(${index})" title="Remover do localStorage">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function aprovarPedido(index) {
+            const pedidos = JSON.parse(localStorage.getItem("xvidros_pedidos")) || [];
+            if (pedidos[index]) {
+                pedidos[index].status = pedidos[index].status === "Pago" ? "Entregue" : "Pago";
+                localStorage.setItem("xvidros_pedidos", JSON.stringify(pedidos));
+                carregarPedidosAdmin();
+            }
+        }
+
+        function excluirPedido(index) {
+            const pedidos = JSON.parse(localStorage.getItem("xvidros_pedidos")) || [];
+            pedidos.splice(index, 1);
+            localStorage.setItem("xvidros_pedidos", JSON.stringify(pedidos));
+            carregarPedidosAdmin();
+        }
+
+        function limparTodosPedidos() {
+            if (confirm("Deseja remover todos os pedidos do localStorage?")) {
+                localStorage.removeItem("xvidros_pedidos");
+                carregarPedidosAdmin();
+            }
+        }
+function carregarClientesAdmin() {
+            const clientes = JSON.parse(localStorage.getItem("xvidros_usuarios")) || [];
+            const tbody = document.getElementById("tabelaClientesAdmin");
+            document.getElementById("resumoTotalClientes").textContent = `${clientes.length} Cliente(s)`;
+
+            tbody.innerHTML = "";
+
+            if (clientes.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center text-muted py-4">
+                            Nenhum cliente cadastrado no localStorage.
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            clientes.forEach(cliente => {
+                const nascFormatado = cliente.dataNascimento
+                    ? cliente.dataNascimento.split("-").reverse().join("/")
+                    : "Não informado";
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>
+                        <div class="fw-semibold">${cliente.nome}</div>
+                        <small class="text-muted">Nasc.: ${nascFormatado}</small>
+                    </td>
+                    <td>${cliente.cpf || "-"}</td>
+                    <td>
+                        <div>${cliente.telefone || "-"}</div>
+                        <small class="text-muted">${cliente.email}</small>
+                    </td>
+                    <td>
+                        <small>${cliente.endereco || "-"}<br>CEP: ${cliente.cep || "-"}</small>
+                    </td>
+                    <td>${cliente.dataCadastro || "Hoje"}</td>
+                    <td class="text-end">
+                        <button class="btn btn-sm btn-outline-danger" onclick="excluirCliente(${cliente.id})">
+                            <i class="bi bi-trash me-1"></i>Remover
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+        function excluirCliente(id) {
+            let clientes = JSON.parse(localStorage.getItem("xvidros_usuarios")) || [];
+            clientes = clientes.filter(c => c.id !== id);
+            localStorage.setItem("xvidros_usuarios", JSON.stringify(clientes));
+            carregarClientesAdmin();
+        }
+
+        // Atualiza automaticamente se outra aba gravar dados
+        window.addEventListener("storage", () => {
+            carregarPedidosAdmin();
+            carregarClientesAdmin();
+        });
+
+        carregarPedidosAdmin();
+        carregarClientesAdmin();
+    </script>
+
+</body>
+</html>

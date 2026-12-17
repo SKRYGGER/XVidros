@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finalizar Compra - XVidros</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="bg-light">
+
+    <div id="navbar"></div>
+
+    <main class="container my-5">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold" style="color: #142b4a;">
+                <i class="bi bi-credit-card-2-front me-2"></i>Finalização do Pedido
+            </h2>
+            <a href="carrinho.html" class="btn btn-outline-secondary btn-sm">
+                <i class="bi bi-arrow-left me-1"></i>Voltar ao Carrinho
+            </a>
+        </div>
+
+        <!-- Tela de Sucesso (Oculta até finalizar) -->
+        <div id="telaSucesso" class="card shadow border-0 rounded-4 p-5 text-center d-none">
+            <div class="mb-3 text-success">
+                <i class="bi bi-check-circle-fill" style="font-size: 4rem;"></i>
+            </div>
+            <h3 class="fw-bold">Pedido Realizado com Sucesso!</h3>
+            <p class="text-muted mb-2">O número do seu pedido é <strong id="numeroPedidoGerado">#0000</strong>.</p>
+            <p class="text-muted mb-4">O administrador já recebeu os detalhes do seu pagamento e em breve iniciará a preparação.</p>
+            <div class="d-flex justify-content-center gap-3">
+                <a href="index.html" class="btn btn-primary px-4">Voltar para a Loja</a>
+                <a href="admin.html" class="btn btn-outline-dark px-4">Ver no Painel Admin</a>
+            </div>
+        </div>
+
+        <!-- Formulário de Checkout -->
+        <div id="conteudoCheckout" class="row g-4">
+            
+            <!-- Coluna Esquerda: Dados + Forma de Pagamento -->
+            <div class="col-lg-7">
+                <form id="formPagamento" novalidate>
+                    <!-- Dados do Cliente -->
+                    <div class="card shadow-sm border-0 rounded-4 mb-4">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-person-lines-fill me-2 text-primary"></i>1. Dados de Entrega</h5>
+                        </div>
+                        <div class="card-body p-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label">Nome do Cliente</label>
+                                    <input type="text" class="form-control" id="checkoutNome" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label">E-mail</label>
+                                    <input type="email" class="form-control" id="checkoutEmail" required>
+                                </div>
+
+                                <!-- Endereço Separado -->
+                                <div class="col-md-4">
+                                    <label class="form-label">CEP</label>
+                                    <input type="text" class="form-control" id="checkoutCep" placeholder="00000-000" maxlength="9" required>
+                                </div>
+                                <div class="col-md-8">
+                                    <label class="form-label">Rua / Logradouro</label>
+                                    <input type="text" class="form-control" id="checkoutRua" placeholder="Ex: Rua das Flores" required>
+                                </div>
+
+                                <div class="col-md-3">
+                                    <label class="form-label">Número</label>
+                                    <input type="text" class="form-control" id="checkoutNumero" placeholder="123" required>
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label">Complemento</label>
+                                    <input type="text" class="form-control" id="checkoutComplemento" placeholder="Apto, Bloco (opcional)">
+                                </div>
+                                <div class="col-md-5">
+                                    <label class="form-label">Bairro</label>
+                                    <input type="text" class="form-control" id="checkoutBairro" placeholder="Ex: Centro" required>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Escolha da Forma de Pagamento -->
+                    <div class="card shadow-sm border-0 rounded-4">
+                        <div class="card-header bg-white py-3">
+                            <h5 class="mb-0 fw-bold"><i class="bi bi-wallet2 me-2 text-primary"></i>2. Forma de Pagamento</h5>
+                        </div>
+                        <div class="card-body p-4">
+
+                            <!-- Alerta de erro de validação -->
+                            <div id="erroPagamento" class="alert alert-danger d-none" role="alert"></div>
+                            
+                            <!-- Botões de seleção -->
+                            <div class="row g-2 mb-4">
+                                <div class="col-4">
+                                    <input type="radio" class="btn-check" name="metodoPagamento" id="pagCartao" value="Cartão de Crédito" checked>
+                                    <label class="btn btn-outline-primary w-100 py-3" for="pagCartao">
+                                        <i class="bi bi-credit-card fs-4 d-block mb-1"></i>Cartão
+                                    </label>
+                                </div>
+                                <div class="col-4">
+                                    <input type="radio" class="btn-check" name="metodoPagamento" id="pagPix" value="PIX">
+                                    <label class="btn btn-outline-success w-100 py-3" for="pagPix">
+                                        <i class="bi bi-qr-code fs-4 d-block mb-1"></i>PIX
+                                    </label>
+                                </div>
+                                <div class="col-4">
+                                    <input type="radio" class="btn-check" name="metodoPagamento" id="pagBoleto" value="Boleto Bancário">
+                                    <label class="btn btn-outline-dark w-100 py-3" for="pagBoleto">
+                                        <i class="bi bi-upc-scan fs-4 d-block mb-1"></i>Boleto
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Painel Cartão -->
+                            <div id="boxCartao" class="border rounded-3 p-3 bg-light">
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label class="form-label">Número do Cartão (16 dígitos)</label>
+                                        <input type="text" class="form-control" id="numCartao"
+                                            placeholder="0000 0000 0000 0000" maxlength="19" inputmode="numeric">
+                                        <small class="text-muted">Somente números (exatamente 16 dígitos).</small>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label class="form-label">Nome Impresso no Cartão</label>
+                                        <input type="text" class="form-control" id="nomeCartao" placeholder="COMO NO CARTÃO">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">Validade (MM/AA)</label>
+                                        <input type="text" class="form-control" id="valCartao"
+                                            placeholder="MM/AA" maxlength="5" inputmode="numeric">
+                                    </div>
+                                    <div class="col-md-3">
+                                        <label class="form-label">CVV (3 dígitos)</label>
+                                        <input type="text" class="form-control" id="cvvCartao"
+                                            placeholder="123" maxlength="3" inputmode="numeric">
+                                    </div>
+                                    <div class="col-12">
+                                        <label class="form-label fw-semibold">Parcelamento (até 10x sem juros)</label>
+                                        <select class="form-select" id="parcelasCartao">
+                                            <!-- Opções calculadas automaticamente conforme o valor total -->
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Painel PIX -->
+                            <div id="boxPix" class="border rounded-3 p-4 bg-light text-center d-none">
+                                <p class="fw-bold text-success mb-2">Escaneie o QR Code abaixo com o app do seu banco:</p>
+                                <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=00020126360014BR.GOV.BCB.PIX0114XVIDROSPAGAMENTO5204000053039865802BR5913XVIDROS%20LOJA6009SAO%20PAULO62070503***6304ABCD"
+                                     alt="QR Code PIX" class="img-thumbnail mb-3">
+                                <div class="input-group mx-auto" style="max-width: 400px;">
+                                    <input type="text" class="form-control form-control-sm" id="codigoPix"
+                                           value="00020126360014BR.GOV.BCB.PIX0114XVIDROS" readonly>
+                                    <button class="btn btn-sm btn-success" type="button" onclick="copiarCodigo('codigoPix')">
+                                        <i class="bi bi-clipboard me-1"></i>Copiar
+                                    </button>
+                                </div>
+                                <small class="text-muted d-block mt-2">Aprovação imediata após o pagamento.</small>
+                            </div>
+
+                            <!-- Painel Boleto -->
+                            <div id="boxBoleto" class="border rounded-3 p-4 bg-light text-center d-none">
+                                <i class="bi bi-upc" style="font-size: 4rem;"></i>
+                                <p class="fw-bold mb-2">Linha Digitável do Boleto:</p>
+                                <div class="input-group mx-auto mb-2" style="max-width: 450px;">
+                                    <input type="text" class="form-control form-control-sm text-center fw-bold" id="codigoBoleto"
+                                           value="34191.79001 01043.510047 91020.150008 1 98760000015000" readonly>
+                                    <button class="btn btn-sm btn-dark" type="button" onclick="copiarCodigo('codigoBoleto')">
+                                        <i class="bi bi-clipboard me-1"></i>Copiar
+                                    </button>
+                                </div>
+                                <small class="text-muted">O boleto vence em 3 dias úteis. O pedido será liberado após compensação.</small>
+                            </div>
+
+                            <button type="submit" class="btn btn-success btn-lg w-100 mt-4 fw-bold">
+                                <i class="bi bi-check2-circle me-2"></i>Confirmar Pagamento e Finalizar
+                            </button>
+
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Coluna Direita: Resumo do Carrinho -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 rounded-4">
+                    <div class="card-header bg-dark text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-bag-check me-2"></i>Resumo da Compra</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <ul id="resumoItensPagamento" class="list-group list-group-flush mb-3">
+                            <!-- Preenchido via DOM -->
+                        </ul>
+                        <div class="d-flex justify-content-between fs-5 fw-bold border-top pt-3">
+                            <span>Total a Pagar:</span>
+                            <span class="text-success" id="totalPagamento">R$ 0,00</span>
+                        </div>
+                        <div class="text-end text-muted small mt-1" id="resumoParcelaSelecionada"></div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="../js/navbar.js"></script>
+    <script src="../js/dados-produtos.js"></script>
+    <script src="../js/loja.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const catalogo = window.produtosXVidros || [];
+        let itensPedidoAtual = [];
+        let valorTotalAtual = 0;
+
+        function formatarMoeda(valor) {
+            return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        }
+
+        function mostrarErroPagamento(msg) {
+            const box = document.getElementById("erroPagamento");
+            box.textContent = msg;
+            box.classList.remove("d-none");
+            box.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+
+        // Preenche dados do cliente se estiver logado
+        const usuarioLogado = JSON.parse(localStorage.getItem("xvidros_usuario_logado"));
+        if (usuarioLogado) {
+            document.getElementById("checkoutNome").value = usuarioLogado.nome || "";
+            document.getElementById("checkoutEmail").value = usuarioLogado.email || "";
+            document.getElementById("checkoutCep").value = usuarioLogado.cep || "";
+            document.getElementById("checkoutRua").value = usuarioLogado.rua || "";
+            document.getElementById("checkoutNumero").value = usuarioLogado.numero || "";
+            document.getElementById("checkoutComplemento").value = usuarioLogado.complemento || "";
+            document.getElementById("checkoutBairro").value = usuarioLogado.bairro || "";
+        }
+
+        // Máscara de CEP + Autopreenchimento ViaCEP
+        document.getElementById("checkoutCep").addEventListener("input", function (e) {
+            let digitos = e.target.value.replace(/\D/g, "").slice(0, 8);
+            e.target.value = digitos.replace(/^(\d{5})(\d)/, "$1-$2");
+
+            if (digitos.length === 8) {
+                fetch(`https://viacep.com.br/ws/${digitos}/json/`)
+                    .then(res => res.json())
+                    .then(dados => {
+                        if (!dados.erro) {
+                            if (dados.logradouro) document.getElementById("checkoutRua").value = dados.logradouro;
+                            if (dados.bairro) document.getElementById("checkoutBairro").value = dados.bairro;
+                        }
+                    })
+                    .catch(() => {});
+            }
+        });
+
+        // 1. Número do cartão: bloqueia em exatos 16 dígitos numéricos
+        document.getElementById("numCartao").addEventListener("input", function (e) {
+            let digitos = e.target.value.replace(/\D/g, "").slice(0, 16);
+            e.target.value = digitos.replace(/(\d{4})(?=\d)/g, "$1 ");
+        });
+
+        // 2. Validade MM/AA: bloqueia em 4 dígitos numéricos com barra
+        document.getElementById("valCartao").addEventListener("input", function (e) {
+            let digitos = e.target.value.replace(/\D/g, "").slice(0, 4);
+            if (digitos.length >= 3) {
+                e.target.value = digitos.slice(0, 2) + "/" + digitos.slice(2);
+            } else {
+                e.target.value = digitos;
+            }
+        });
+
+        // 3. CVV: bloqueia em exatos 3 dígitos numéricos
+        document.getElementById("cvvCartao").addEventListener("input", function (e) {
+            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 3);
+        });
+
+        // 4. Nome impresso no cartão em maiúsculo sem números
+        document.getElementById("nomeCartao").addEventListener("input", function (e) {
+            e.target.value = e.target.value.replace(/[0-9]/g, "").toUpperCase();
+        });
+
+        // Monta as opções de parcelamento de 1x até 10x com o valor real de cada parcela
+        function atualizarOpcoesParcelamento(total) {
+            const select = document.getElementById("parcelasCartao");
+            select.innerHTML = "";
+
+            for (let i = 1; i <= 10; i++) {
+                const valorParcela = total / i;
+                const texto = `${i}x de ${formatarMoeda(valorParcela)} sem juros`;
+                const option = document.createElement("option");
+                option.value = texto;
+                option.textContent = texto;
+                select.appendChild(option);
+            }
+
+            atualizarTextoParcelaResumo();
+        }
+
+        function atualizarTextoParcelaResumo() {
+            const metodo = document.querySelector('input[name="metodoPagamento"]:checked').value;
+            const resumoParcela = document.getElementById("resumoParcelaSelecionada");
+            if (metodo === "Cartão de Crédito" && valorTotalAtual > 0) {
+                resumoParcela.textContent = "Opção: " + document.getElementById("parcelasCartao").value;
+            } else {
+                resumoParcela.textContent = "";
+            }
+        }
+
+        document.getElementById("parcelasCartao").addEventListener("change", atualizarTextoParcelaResumo);
+
+        function carregarResumoCarrinho() {
+            const carrinho = JSON.parse(localStorage.getItem("carrinhoXVidros")) || [];
+            const listaEl = document.getElementById("resumoItensPagamento");
+            listaEl.innerHTML = "";
+
+            if (carrinho.length === 0) {
+                listaEl.innerHTML = `<li class="list-group-item text-center text-muted py-4">Seu carrinho está vazio.</li>`;
+                atualizarOpcoesParcelamento(0);
+                return;
+            }
+
+            valorTotalAtual = 0;
+            itensPedidoAtual = [];
+
+            carrinho.forEach(item => {
+                const prod = catalogo.find(p => p.id === item.id);
+                if (!prod) return;
+
+                const subtotalItem = prod.preco * item.quantidade;
+                valorTotalAtual += subtotalItem;
+
+                itensPedidoAtual.push({
+                    id: prod.id,
+                    nome: prod.nome,
+                    quantidade: item.quantidade,
+                    precoUnitario: prod.preco,
+                    subtotal: subtotalItem
+                });
+
+                const li = document.createElement("li");
+                li.className = "list-group-item d-flex justify-content-between align-items-center px-0";
+                li.innerHTML = `
+                    <div>
+                        <div class="fw-semibold">${prod.nome}</div>
+                        <small class="text-muted">Qtd: ${item.quantidade} m² x ${formatarMoeda(prod.preco)}</small>
+                    </div>
+                    <span class="fw-bold">${formatarMoeda(subtotalItem)}</span>
+                `;
+                listaEl.appendChild(li);
+            });
+
+            document.getElementById("totalPagamento").textContent = formatarMoeda(valorTotalAtual);
+            atualizarOpcoesParcelamento(valorTotalAtual);
+        }
+
+        document.querySelectorAll('input[name="metodoPagamento"]').forEach(radio => {
+            radio.addEventListener("change", (e) => {
+                const metodo = e.target.value;
+                document.getElementById("erroPagamento").classList.add("d-none");
+                document.getElementById("boxCartao").classList.toggle("d-none", metodo !== "Cartão de Crédito");
+                document.getElementById("boxPix").classList.toggle("d-none", metodo !== "PIX");
+                document.getElementById("boxBoleto").classList.toggle("d-none", metodo !== "Boleto Bancário");
+                atualizarTextoParcelaResumo();
+            });
+        });
+
+        function copiarCodigo(idCampo) {
+            const campo = document.getElementById(idCampo);
+            campo.select();
+            navigator.clipboard.writeText(campo.value);
+            alert("Código copiado para a área de transferência!");
+        }
+
+        document.getElementById("formPagamento").addEventListener("submit", function (e) {
+            e.preventDefault();
+            document.getElementById("erroPagamento").classList.add("d-none");
+
+            if (itensPedidoAtual.length === 0) {
+                mostrarErroPagamento("Adicione produtos ao carrinho antes de finalizar!");
+                return;
+            }
+
+            const nomeCliente = document.getElementById("checkoutNome").value.trim();
+            const emailCliente = document.getElementById("checkoutEmail").value.trim();
+            const cepCliente = document.getElementById("checkoutCep").value.trim();
+            const ruaCliente = document.getElementById("checkoutRua").value.trim();
+            const numeroCliente = document.getElementById("checkoutNumero").value.trim();
+            const complementoCliente = document.getElementById("checkoutComplemento").value.trim();
+            const bairroCliente = document.getElementById("checkoutBairro").value.trim();
+
+            if (!nomeCliente || !emailCliente || cepCliente.replace(/\D/g, "").length !== 8 || !ruaCliente || !numeroCliente || !bairroCliente) {
+                mostrarErroPagamento("Preencha todos os dados obrigatórios de entrega (CEP, Rua, Número e Bairro).");
+                return;
+            }
+
+            const metodo = document.querySelector('input[name="metodoPagamento"]:checked').value;
+            let detalhePagamento = metodo;
+
+            if (metodo === "Cartão de Crédito") {
+                const numCartaoDigitos = document.getElementById("numCartao").value.replace(/\D/g, "");
+                const nomeCartao = document.getElementById("nomeCartao").value.trim();
+                const validade = document.getElementById("valCartao").value.trim();
+                const cvv = document.getElementById("cvvCartao").value.trim();
+                const parcela = document.getElementById("parcelasCartao").value;
+
+                if (numCartaoDigitos.length !== 16) {
+                    mostrarErroPagamento("Número do cartão inválido! O cartão deve conter exatamente 16 dígitos.");
+                    document.getElementById("numCartao").focus();
+                    return;
+                }
+
+                if (nomeCartao.length < 3) {
+                    mostrarErroPagamento("Informe o nome completo impresso no cartão.");
+                    document.getElementById("nomeCartao").focus();
+                    return;
+                }
+
+                if (!/^\d{2}\/\d{2}$/.test(validade)) {
+                    mostrarErroPagamento("Data de validade inválida! Use o formato MM/AA (ex: 08/29).");
+                    document.getElementById("valCartao").focus();
+                    return;
+                }
+
+                const [mesStr, anoStr] = validade.split("/");
+                const mes = Number(mesStr);
+                const ano = Number("20" + anoStr);
+                const hoje = new Date();
+                const anoAtual = hoje.getFullYear();
+                const mesAtual = hoje.getMonth() + 1;
+
+                if (mes < 1 || mes > 12) {
+                    mostrarErroPagamento("Mês de validade inválido! Digite um mês entre 01 e 12.");
+                    document.getElementById("valCartao").focus();
+                    return;
+                }
+
+                if (ano < anoAtual || (ano === anoAtual && mes < mesAtual)) {
+                    mostrarErroPagamento("Este cartão está vencido! Informe uma data de validade futura.");
+                    document.getElementById("valCartao").focus();
+                    return;
+                }
+
+                if (!/^\d{3}$/.test(cvv)) {
+                    mostrarErroPagamento("Código de segurança (CVV) inválido! Digite exatamente 3 números.");
+                    document.getElementById("cvvCartao").focus();
+                    return;
+                }
+
+                detalhePagamento = `Cartão (${parcela})`;
+            }
+
+            const numeroPedido = "XV-" + Math.floor(1000 + Math.random() * 9000);
+            const enderecoCompleto = `${ruaCliente}, ${numeroCliente}${complementoCliente ? " - " + complementoCliente : ""} - ${bairroCliente} - CEP: ${cepCliente}`;
+
+            const novoPedido = {
+                numero: numeroPedido,
+                data: new Date().toLocaleString("pt-BR"),
+                cliente: nomeCliente,
+                email: emailCliente,
+                cpf: usuarioLogado?.cpf || "Não informado",
+                telefone: usuarioLogado?.telefone || "Não informado",
+                endereco: enderecoCompleto,
+                formaPagamento: detalhePagamento,
+                itens: itensPedidoAtual,
+                total: valorTotalAtual,
+                status: metodo === "PIX" || metodo === "Cartão de Crédito" ? "Pago" : "Aguardando Pagamento"
+            };
+
+            const pedidos = JSON.parse(localStorage.getItem("xvidros_pedidos")) || [];
+            pedidos.unshift(novoPedido);
+            localStorage.setItem("xvidros_pedidos", JSON.stringify(pedidos));
+
+            localStorage.removeItem("carrinhoXVidros");
+            window.dispatchEvent(new Event("xvidros:carrinho-atualizado"));
+
+            document.getElementById("numeroPedidoGerado").textContent = numeroPedido;
+            document.getElementById("conteudoCheckout").classList.add("d-none");
+            document.getElementById("telaSucesso").classList.remove("d-none");
+        });
+
+        carregarResumoCarrinho();
+    </script>
+
+</body>
+</html>

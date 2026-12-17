@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meu carrinho | XVidros</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="../css/carrinho.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <main class="container cart-page py-4 py-lg-5">
+        <div class="mb-4">
+            <h1 class="page-title">Meu carrinho</h1>
+            <p class="text-secondary mb-0">Revise seus produtos e quantidades antes de continuar.</p>
+        </div>
+
+        <div class="row g-4 align-items-start">
+            <section class="col-lg-8" aria-label="Produtos no carrinho">
+                <div id="listaCarrinho" class="d-grid gap-3"></div>
+                <div id="carrinhoVazio" class="empty-cart d-none text-center">
+                    <i class="bi bi-cart-x" aria-hidden="true"></i>
+                    <h2>Seu carrinho está vazio</h2>
+                    <p class="text-secondary">Explore nossos produtos e adicione o que precisa ao carrinho.</p>
+                    <a class="btn btn-cart-primary" href="produtos.html">Ver produtos</a>
+                </div>
+            </section>
+
+            <aside class="col-lg-4">
+                <div class="summary-card">
+                    <h2>Resumo do pedido</h2>
+                    <div class="summary-line">
+                        <span>Produtos</span>
+                        <span id="quantidadeResumo">0 itens</span>
+                    </div>
+                    <div class="summary-line">
+                        <span>Subtotal</span>
+                        <strong id="subtotalCarrinho">R$ 0,00</strong>
+                    </div>
+                    <hr>
+                    <div class="summary-line summary-total">
+                        <span>Total</span>
+                        <strong id="totalCarrinho">R$ 0,00</strong>
+                    </div>
+                    <p class="summary-note">Valores por m². Medidas e condições finais serão confirmadas no atendimento.</p>
+                    <a href="pagamento.html" class="btn btn-success w-100 mb-2 fw-bold">
+    <i class="bi bi-check2-circle me-1"></i>Finalizar Compra
+</a>
+                    
+                    <a class="btn btn-cart-secondary w-100" href="produtos.html">
+                        <i class="bi bi-arrow-left me-2"></i>Continuar comprando
+                    </a>
+                </div>
+            </aside>
+        </div>
+
+        <section class="favorites-section mt-5" aria-labelledby="tituloFavoritos">
+            <h2 id="tituloFavoritos" class="section-title">Seus favoritos</h2>
+            <p id="favoritosVazios" class="text-secondary">Você ainda não adicionou produtos aos favoritos.</p>
+            <div id="listaFavoritos" class="row g-3"></div>
+        </section>
+    </main>
+
+    <script src="../js/navbar.js"></script>
+    <script src="../js/dados-produtos.js"></script>
+    <script src="../js/loja.js"></script>
+    <script src="../js/carrinho.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

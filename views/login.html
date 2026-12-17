@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XVidros - Acesso</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<style>
+.abas-login {
+    border-bottom: 2px solid #142b4a;
+}
+
+.abas-login .nav-link {
+    color: #142b4a;
+    background-color: #fff;
+    border: none;
+    border-radius: 0;
+    font-weight: 500;
+    padding: 12px;
+    transition: 0.3s;
+}
+
+.abas-login .nav-link.active {
+    background-color: #142b4a;
+    color: #fff;
+    border: none;
+}
+
+.abas-login .nav-link:hover:not(.active) {
+    background-color: #eaf0f7;
+    color: #142b4a;
+}
+</style>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <!-- flex box -->
+    <div class="container-fluid fundo" style="padding-right: 150px; padding-left: 150px; padding-top: 50px; padding-bottom: 50px;">
+        <div class="d-flex rounded-5 overflow-hidden shadow-lg bg-white" style="height: 100%; width: 100%; max-width: 100%;">
+            
+            <div class="d-flex justify-content-center align-items-center py-4" style="width: 65%;">
+                <div class="d-flex justify-content-center align-items-center" style="flex: 3; min-width: 0;">
+                    <!-- Card -->
+                    <div class="shadow bg-white rounded" style="width: 100%; max-width: 720px;">
+
+                        <div class="card-header">
+                            <ul class="nav nav-tabs card-header-tabs w-100 abas-login" role="tablist">
+                                <li class="nav-item flex-fill" role="presentation">
+                                    <button class="nav-link active w-100" id="tab-entrar" data-bs-toggle="tab" data-bs-target="#login"
+                                        type="button" role="tab">
+                                        Entrar
+                                    </button>
+                                </li>
+                                <li class="nav-item flex-fill" role="presentation">
+                                    <button class="nav-link w-100" id="tab-cadastrar" data-bs-toggle="tab" data-bs-target="#cadastro"
+                                        type="button" role="tab">
+                                        Cadastrar
+                                    </button>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Corpo do Card -->
+                        <div class="card-body p-4">
+
+                            <!-- Alerta de Feedback (DOM) -->
+                            <div id="mensagem-alerta" class="alert d-none" role="alert"></div>
+
+                            <!-- Conteúdo das abas -->
+                            <div class="tab-content">
+
+                                <!-- LOGIN -->
+                                <div class="tab-pane fade show active" id="login" role="tabpanel">
+                                    <h4 class="mb-3">Bem-vindo à XVidros!</h4>
+                                    <p class="text-muted mb-4">Acesse sua conta para continuar comprando.</p>
+
+                                    <form id="formLogin">
+                                        <div class="mb-3">
+                                            <label for="loginEmail" class="form-label">Email</label>
+                                            <input type="email" class="form-control" id="loginEmail"
+                                                placeholder="Digite seu email" required>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="loginSenha" class="form-label">Senha</label>
+                                            <input type="password" class="form-control" id="loginSenha"
+                                                placeholder="Digite sua senha" required>
+                                        </div>
+
+                                        <button type="submit" class="btn btn-padrao-claro w-100">
+                                            <i class="fa-solid fa-right-to-bracket me-2"></i>
+                                            Entrar
+                                        </button>
+
+                                        <span class="text-muted me-2 d-flex justify-content-center pt-3">ou continue com</span>
+                                        <div class="d-flex justify-content-center align-items-center mt-3">
+                                            <button type="button" class="btn btn-outline-secondary gap-2 me-2" onclick="window.open('https://accounts.google.com/', '_blank')">
+                                                <img src="https://www.google.com/favicon.ico" alt="Google" width="20" height="20" class="me-2">
+                                                Google
+                                            </button>
+
+                                            <button type="button" class="btn btn-outline-secondary gap-2 me-2" onclick="window.open('https://www.facebook.com/login/', '_blank')">
+                                                <img src="https://www.facebook.com/favicon.ico" alt="Facebook" width="20" height="20" class="me-2">
+                                                Facebook
+                                            </button>
+                                        </div>
+                                    </form>
+                                </div>
+
+                                <!-- CADASTRO COMPLETO COM ENDEREÇO SEPARADO -->
+                                <div class="tab-pane fade" id="cadastro" role="tabpanel">
+                                    <h4 class="mb-2">Criar uma conta</h4>
+                                    <p class="text-muted mb-3">Preencha seus dados completos para comprar na XVidros.</p>
+
+                                    <form id="formCadastro">
+                                        <div class="row g-3">
+                                            <!-- Nome -->
+                                            <div class="col-12">
+                                                <label for="cadastroNome" class="form-label">Nome completo</label>
+                                                <input type="text" class="form-control" id="cadastroNome"
+                                                    placeholder="Digite seu nome completo" required>
+                                            </div>
+
+                                            <!-- Data de Nascimento e CPF -->
+                                            <div class="col-md-6">
+                                                <label for="cadastroNascimento" class="form-label">Data de nascimento</label>
+                                                <input type="date" class="form-control" id="cadastroNascimento" required>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="cadastroCpf" class="form-label">CPF</label>
+                                                <input type="text" class="form-control" id="cadastroCpf"
+                                                    placeholder="000.000.000-00" maxlength="14" required>
+                                            </div>
+
+                                            <!-- Telefone e Email -->
+                                            <div class="col-md-6">
+                                                <label for="cadastroTelefone" class="form-label">Telefone / WhatsApp</label>
+                                                <input type="text" class="form-control" id="cadastroTelefone"
+                                                    placeholder="(11) 99999-9999" maxlength="15" required>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <label for="cadastroEmail" class="form-label">Email</label>
+                                                <input type="email" class="form-control" id="cadastroEmail"
+                                                    placeholder="seuemail@exemplo.com" required>
+                                            </div>
+
+                                            <!-- Endereço Separado: CEP, Rua, Número, Complemento e Bairro -->
+                                            <div class="col-md-4">
+                                                <label for="cadastroCep" class="form-label">CEP</label>
+                                                <input type="text" class="form-control" id="cadastroCep"
+                                                    placeholder="00000-000" maxlength="9" required>
+                                            </div>
+
+                                            <div class="col-md-8">
+                                                <label for="cadastroRua" class="form-label">Rua / Logradouro</label>
+                                                <input type="text" class="form-control" id="cadastroRua"
+                                                    placeholder="Ex: Rua das Flores" required>
+                                            </div>
+
+                                            <div class="col-md-3">
+                                                <label for="cadastroNumero" class="form-label">Número</label>
+                                                <input type="text" class="form-control" id="cadastroNumero"
+                                                    placeholder="Ex: 123" required>
+                                            </div>
+
+                                            <div class="col-md-4">
+                                                <label for="cadastroComplemento" class="form-label">Complemento</label>
+                                                <input type="text" class="form-control" id="cadastroComplemento"
+                                                    placeholder="Apto, Bloco (opcional)">
+                                            </div>
+
+                                            <div class="col-md-5">
+                                                <label for="cadastroBairro" class="form-label">Bairro</label>
+                                                <input type="text" class="form-control" id="cadastroBairro"
+                                                    placeholder="Ex: Centro" required>
+                                            </div>
+
+                                            <!-- Senha -->
+                                            <div class="col-12">
+                                                <label for="cadastroSenha" class="form-label">Senha</label>
+                                                <input type="password" class="form-control" id="cadastroSenha"
+                                                    placeholder="Crie uma senha (mínimo 4 caracteres)" minlength="4" required>
+                                            </div>
+
+                                            <!-- Botão -->
+                                            <div class="col-12 mt-3">
+                                                <button type="submit" class="btn btn-padrao-claro w-100">
+                                                    <i class="fa-solid fa-user-plus me-2"></i>
+                                                    Finalizar Cadastro
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="rounded-5 overflow-hidden" style="width: 35%; min-width: 0;">
+                <img src="../img/banner.jpeg" alt="XVidros" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+            </div>
+
+        </div>
+    </div>
+
+    <script src="../js/navbar.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+
+    <script>
+        // Abrir aba direta pela URL (#login ou #cadastro)
+        const abaInicial = window.location.hash;
+        if (abaInicial === "#login" || abaInicial === "#cadastro") {
+            const botaoAba = document.querySelector(`[data-bs-target="${abaInicial}"]`);
+            if (botaoAba) {
+                bootstrap.Tab.getOrCreateInstance(botaoAba).show();
+            }
+        }
+
+        function exibirMensagem(texto, tipo) {
+            const box = document.getElementById('mensagem-alerta');
+            box.className = `alert alert-${tipo}`;
+            box.textContent = texto;
+            box.classList.remove('d-none');
+        }
+
+        // Máscaras de formatação e limite de dígitos
+        document.getElementById('cadastroCpf').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d)/, '$1.$2');
+            v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+            e.target.value = v;
+        });
+
+        document.getElementById('cadastroTelefone').addEventListener('input', function (e) {
+            let v = e.target.value.replace(/\D/g, '').slice(0, 11);
+            if (v.length > 10) {
+                v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+            } else if (v.length > 5) {
+                v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+            } else if (v.length > 2) {
+                v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+            }
+            e.target.value = v;
+        });
+
+        // Máscara de CEP + Autopreenchimento de Rua e Bairro via ViaCEP
+        document.getElementById('cadastroCep').addEventListener('input', function (e) {
+            let digitos = e.target.value.replace(/\D/g, '').slice(0, 8);
+            e.target.value = digitos.replace(/^(\d{5})(\d)/, '$1-$2');
+
+            if (digitos.length === 8) {
+                fetch(`https://viacep.com.br/ws/${digitos}/json/`)
+                    .then(res => res.json())
+                    .then(dados => {
+                        if (!dados.erro) {
+                            if (dados.logradouro) document.getElementById('cadastroRua').value = dados.logradouro;
+                            if (dados.bairro) document.getElementById('cadastroBairro').value = dados.bairro;
+                            document.getElementById('cadastroNumero').focus();
+                        }
+                    })
+                    .catch(() => {});
+            }
+        });
+
+        // Lógica de CADASTRO COMPLETO no localStorage
+        document.getElementById('formCadastro').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('cadastroNome').value.trim();
+            const nascimento = document.getElementById('cadastroNascimento').value;
+            const cpf = document.getElementById('cadastroCpf').value.trim();
+            const telefone = document.getElementById('cadastroTelefone').value.trim();
+            const email = document.getElementById('cadastroEmail').value.trim().toLowerCase();
+            const cep = document.getElementById('cadastroCep').value.trim();
+            const rua = document.getElementById('cadastroRua').value.trim();
+            const numero = document.getElementById('cadastroNumero').value.trim();
+            const complemento = document.getElementById('cadastroComplemento').value.trim();
+            const bairro = document.getElementById('cadastroBairro').value.trim();
+            const senha = document.getElementById('cadastroSenha').value;
+
+            if (cpf.replace(/\D/g, '').length !== 11) {
+                exibirMensagem('CPF inválido! Digite os 11 números do CPF.', 'danger');
+                return;
+            }
+
+            if (telefone.replace(/\D/g, '').length < 10) {
+                exibirMensagem('Telefone inválido! Informe o DDD + número.', 'danger');
+                return;
+            }
+
+            if (cep.replace(/\D/g, '').length !== 8) {
+                exibirMensagem('CEP inválido! Digite os 8 números do CEP.', 'danger');
+                return;
+            }
+
+            const usuarios = JSON.parse(localStorage.getItem('xvidros_usuarios')) || [];
+
+            if (usuarios.some(u => u.email === email)) {
+                exibirMensagem('Este e-mail já está cadastrado. Tente entrar na sua conta.', 'danger');
+                return;
+            }
+
+            if (usuarios.some(u => u.cpf === cpf)) {
+                exibirMensagem('Este CPF já possui cadastro na XVidros.', 'danger');
+                return;
+            }
+
+            // Monta também uma versão formatada para exibição rápida em relatórios
+            const enderecoFormatado = `${rua}, ${numero}${complemento ? ' - ' + complemento : ''} - ${bairro}`;
+
+            usuarios.push({
+                id: Date.now(),
+                nome: nome,
+                dataNascimento: nascimento,
+                cpf: cpf,
+                telefone: telefone,
+                email: email,
+                cep: cep,
+                rua: rua,
+                numero: numero,
+                complemento: complemento,
+                bairro: bairro,
+                endereco: enderecoFormatado,
+                senha: senha,
+                dataCadastro: new Date().toLocaleDateString('pt-BR')
+            });
+
+            localStorage.setItem('xvidros_usuarios', JSON.stringify(usuarios));
+
+            document.getElementById('formCadastro').reset();
+            exibirMensagem('Cadastro realizado com sucesso! Agora faça seu login.', 'success');
+
+            const tabEntrar = document.getElementById('tab-entrar');
+            bootstrap.Tab.getOrCreateInstance(tabEntrar).show();
+            document.getElementById('loginEmail').value = email;
+        });
+
+        // Lógica de LOGIN
+        document.getElementById('formLogin').addEventListener('submit', function (event) {
+            event.preventDefault();
+
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const senha = document.getElementById('loginSenha').value;
+
+            if (email === 'admin@xvidros.com' && senha === 'admin') {
+                localStorage.setItem('xvidros_usuario_logado', JSON.stringify({
+                    nome: 'Administrador',
+                    email: email,
+                    tipo: 'admin'
+                }));
+                window.location.href = 'admin.html';
+                return;
+            }
+
+            const usuarios = JSON.parse(localStorage.getItem('xvidros_usuarios')) || [];
+            const usuarioEncontrado = usuarios.find(u => u.email === email && u.senha === senha);
+
+            if (!usuarioEncontrado) {
+                exibirMensagem('E-mail ou senha inválidos! Verifique os dados ou cadastre-se.', 'danger');
+                return;
+            }
+
+            localStorage.setItem('xvidros_usuario_logado', JSON.stringify({
+                ...usuarioEncontrado,
+                tipo: 'cliente'
+            }));
+
+            exibirMensagem(`Bem-vindo(a), ${usuarioEncontrado.nome}! Redirecionando...`, 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1000);
+        });
+    </script>
+
+</body>
+</html>
