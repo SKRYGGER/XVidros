@@ -1,0 +1,159 @@
+
+<style>
+  /* Personalização geral da navbar */
+  .navbar-xvidros {
+    background-color: #fff;
+    border-bottom: 1px solid #eee;
+    padding: 10px 0;
+  }
+
+  /* Links do menu */
+  .navbar-xvidros .nav-link {
+    color: #333;
+    font-weight: 500;
+    padding: 10px 15px;
+    position: relative;
+    transition: color 0.3s;
+  }
+
+  .navbar-xvidros .nav-link:hover {
+    color: #1596a3;
+  }
+
+  /* Link da página atual */
+  .navbar-xvidros .nav-link.active {
+    color: #1596a3;
+  }
+
+  .navbar-xvidros .nav-link.active::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 15px;
+    width: calc(100% - 30px);
+    height: 3px;
+    background-color: #1596a3;
+    border-radius: 5px;
+  }
+
+  /* Área dos ícones e botões */
+  .navbar-acoes {
+    color: #333;
+  }
+
+  .navbar-acoes a {
+    color: #333;
+    text-decoration: none;
+    font-size: 18px;
+    transition: color 0.3s;
+  }
+
+  .navbar-acoes a:hover {
+    color: #1596a3;
+  }
+
+  /* Carrinho e contador */
+  .navbar-carrinho {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    position: relative;
+  }
+
+  .navbar-carrinho .carrinho-contador {
+    display: none;
+    position: absolute;
+    top: -9px;
+    right: -11px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: #1596a3;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 18px;
+    text-align: center;
+  }
+
+  /* Ajustes para telas menores */
+  @media (max-width: 991.98px) {
+    .navbar-acoes {
+      padding-top: 15px;
+      align-items: flex-start !important;
+      flex-wrap: wrap;
+    }
+
+    .navbar-xvidros .nav-link.active::after {
+      width: 35px;
+    }
+  }
+</style>
+
+
+<nav class="navbar navbar-expand-lg navbar-xvidros shadow-sm">
+  <div class="container-fluid px-4 px-xl-5">
+    <a class="navbar-brand" href="../views/login.html">
+      <img src="../img/logo.png" height="50" alt="XVidros">
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      
+      
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+        <li class="nav-item">
+          <a class="nav-link" href="../views/index.html">Início</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="../views/produtos.html">Produtos</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="../views/sobre.html">Sobre nós</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="../views/contato.html">Contato</a>
+        </li>
+      </ul>
+
+
+
+      <div class="d-flex align-items-center gap-3 navbar-acoes">
+
+            <a href="../views/carrinho.html" class="text-dark navbar-carrinho" aria-label="Carrinho de compras">
+              <i class="bi bi-cart2"></i>
+              <span class="carrinho-contador" aria-live="polite"></span>
+            </a>
+
+            
+
+            <div class="d-flex gap-2">
+
+          <a class="btn btn-padrao-claro" href="../views/login.html#login">
+    <i class="fa-solid fa-right-to-bracket me-2"></i>
+    Entrar
+</a>
+
+<a class="btn btn-padrao-escuro" href="../views/login.html#cadastro">
+    <i class="fa-solid fa-user-plus me-2"></i>
+    Cadastrar
+</a>
+
+          </div>
+
+
+      </div>
+
+
+      
+      
+       
+
+    </div>
+  </div>
+</nav>
+
